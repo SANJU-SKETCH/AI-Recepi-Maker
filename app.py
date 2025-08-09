@@ -1016,7 +1016,7 @@ RECIPES = [
 ]
 
 
-# Extract unique ingredients
+
 def get_unique_ingredients(recipes):
     ing_set = set()
     for r in recipes:
@@ -1026,7 +1026,7 @@ def get_unique_ingredients(recipes):
 
 ALL_INGREDIENTS = get_unique_ingredients(RECIPES)
 
-# Filter and rank recipes based on ingredient match and filters
+
 def filter_and_rank_recipes(user_ingredients, cuisine, veg_nonveg, meal):
     user_set = set(i.strip().lower() for i in user_ingredients)
     results = []
@@ -1059,7 +1059,7 @@ def recipe_to_text(recipe):
         text += f"{idx}. {step}\n"
     return text
 
-# -------- UI Styling --------
+
 st.set_page_config(page_title="Foodie Recipe Finder", page_icon="🍽️", layout="centered")
 
 st.markdown("""
@@ -1119,7 +1119,7 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# Session state for pages
+
 if "page" not in st.session_state:
     st.session_state.page = "input"
 if "results" not in st.session_state:
@@ -1199,4 +1199,5 @@ def show_results_page():
 if st.session_state.page == "input":
     show_input_page()
 else:
+
     show_results_page()
